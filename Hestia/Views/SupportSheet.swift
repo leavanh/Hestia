@@ -13,6 +13,7 @@ struct SupportSheet: View {
                 VStack(alignment: .leading, spacing: Theme.sectionSpacing) {
                     Text("Hestia ist kostenlos, ohne Werbung und ohne Konto. Wer die Entwicklung unterstützen möchte, kann ein Trinkgeld geben. Es schaltet nichts frei.")
                         .bodyText()
+                        .foregroundStyle(Theme.ink)
                     PaperSection(title: "Trinkgeld") {
                         ForEach(TipTier.allCases, id: \.self) { tier in
                             row(tier)

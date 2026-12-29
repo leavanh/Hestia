@@ -1465,7 +1465,7 @@ Jede Phase baut auf der vorherigen auf und ergibt eine App, die auf dem iPhone l
 - [x] In den Einstellungen gibt es den Abschnitt "Hestia" mit "Hestia unterstützen" (und "Hestia bewerten", sobald die App ID da ist).
 - [x] Das Sheet zeigt Klein, Mittel und Groß mit Preisen. Im Simulator kann ich ein Trinkgeld kaufen und sehe danach "Danke!". *(Per `TipPurchaseTests` mit der StoreKit Testumgebung im Simulator belegt: die drei Produkte laden mit Preis "2,99 €", "5,99 €", "9,99 €", der Kauf liefert "Danke!" (`thanksCount`) und schließt die Transaktion ab, ein fehlgeschlagener Kauf zeigt die Fehlermeldung. Die Oberfläche beim Kaufen habe ich nicht von Hand angeschaut, der System Dialog lässt sich weder im UI Test noch per `xcodebuild` ohne Xcode öffnen; wer das sehen will, startet das Scheme Hestia in Xcode, die Konfiguration `Hestia/Store.storekit` ist dort eingetragen.)*
 - [x] Mit Statusmarke "Ausblenden" ist am Icon nirgends mehr eine gelbe oder rote Marke zu sehen, mit "Anzeigen" wieder wie bisher. Die Wahl bleibt nach einem Neustart erhalten.
-- ~~Der Screenshot der Einstellungen ist erneuert.~~ *Bewusst weggelassen, die Store Screenshots werden nicht neu gemacht.*
+- ~~Der Screenshot der Einstellungen ist erneuert.~~ *Damals bewusst weggelassen. Am 29.12.2026 vor der Veröffentlichung nachgeholt: alle zehn Store Screenshots zeigen den Stand von Phase 18.6.*
 
 *Stand (Simulator iPhone 18 Pro): neuer Abschnitt "Hestia" in den Einstellungen mit "Hestia unterstützen" (Sheet `SupportSheet`, `TipStore` mit StoreKit 2, Käufe werden sofort abgeschlossen, `Transaction.updates` läuft ab App Start). "Hestia bewerten" ist ausgeblendet, solange `ReviewLink.appID` leer ist. Statusmarke ein/aus im Abschnitt Anzeige (`HestiaShowStatusMark`), `-HestiaResetData` setzt sie zurück. `Store.storekit` liegt im Debug Schema und ist vom App Target ausgenommen (nicht im Release). Neu: `SupportTests` (URL, Produkt IDs), `Phase14UITests` erweitert. Unit Tests (310, darunter neu `TipPurchaseTests` mit `SKTestSession`) und alle 24 UI Tests grün (Stand vor dem Umbau auf die System Tab Bar). Screenshots wurden bewusst nicht neu gemacht.*
 
@@ -1678,7 +1678,7 @@ Diese Phase mache **ich selbst** (bzw. mit meinem Freund), die KI baut hier nich
   | Trinkgeld mittel | `de.vanheyden.Hestia.tip.medium` | 5,99 € |
   | Trinkgeld groß | `de.vanheyden.Hestia.tip.large` | 9,99 € |
 - [ ] Für jeden: Anzeigename und Beschreibung auf Deutsch und Englisch (z.B. "Kleines Trinkgeld" / "Small tip", "Unterstützt die Entwicklung von Hestia." / "Supports the development of Hestia."), Verfügbarkeit alle Länder.
-- [ ] Für jeden unter "Prüfungsinformationen" einen Screenshot des Sheets "Unterstützen" hochladen (die KI kann ihn machen) und eine Notiz: "Trinkgeld, schaltet nichts frei."
+- [ ] Für jeden unter "Prüfungsinformationen" einen Screenshot des Sheets "Unterstützen" hochladen (liegt in `Store/In-App-Kauf/`) und eine Notiz: "Trinkgeld, schaltet nichts frei."
 - [ ] Status aller drei: "Bereit zur Einreichung".
 
 **Schritt 5: Store-Eintrag ausfüllen** (Version 1.0, Deutsch und Englisch)

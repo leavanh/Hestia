@@ -38,7 +38,10 @@ BEENDEN MIT HISTORIE
 Ein Habit lässt sich beenden und die Historie behalten.
 
 PRIVAT
-Kein Konto, keine Werbung, kein Tracking, keine Erinnerungen. Alle Daten bleiben auf dem iPhone und sind Teil des normalen iPhone-Backups.
+Kein Konto, keine Werbung, kein Tracking, keine Erinnerungen. Alle Daten bleiben auf dem iPhone und sind Teil des normalen iPhone-Backups. Zusätzlich lassen sie sich als Datei exportieren und wieder importieren.
+
+KOSTENLOS
+Hestia Habits ist vollständig kostenlos. Ein freiwilliges Trinkgeld per In-App-Kauf unterstützt die Entwicklung und schaltet nichts frei.
 
 Hell und Dunkel, Deutsch und Englisch.
 
@@ -84,7 +87,10 @@ END WITH HISTORY
 A habit can be ended while its history is kept.
 
 PRIVATE
-No account, no ads, no tracking, no reminders. All data stays on the iPhone and is part of the regular iPhone backup.
+No account, no ads, no tracking, no reminders. All data stays on the iPhone and is part of the regular iPhone backup. It can also be exported to a file and imported again.
+
+FREE
+Hestia Habits is completely free. An optional tip as an in-app purchase supports the development and unlocks nothing.
 
 Light and dark, English and German.
 
