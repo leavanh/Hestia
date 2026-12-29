@@ -1373,14 +1373,14 @@ Jede Phase baut auf der vorherigen auf und ergibt eine App, die auf dem iPhone l
 
 **Entschieden:**
 - **Kein "Über":** Abschnitt "Über" in den Einstellungen und das Sheet "Über" entfallen. Pflicht ist die Nennung nicht: Die SIL Open Font License verlangt nur, dass der Lizenztext mit der Schrift mitgeliefert wird (die `OFL-*.txt` bleiben deshalb im App Bundle), die Stiche sind CC0. Die Quellen stehen weiter in `Branding/QUELLEN.md` und in der README.
-- **Veröffentlichung** über das Apple Developer Program meines Freundes. Im App Store steht deshalb sein Name (bzw. der Name seines Accounts) als Anbieter. Die App ist kostenlos, ohne In-App-Käufe und ohne Werbung. *(Ab Phase 18.1 mit freiwilligem Trinkgeld per In-App-Kauf.)*
-- **Händlerstatus (EU):** "kein Händler", weil ich kein Geld mit der App verdiene. Die Angabe gilt für den ganzen Account, mein Freund muss sie in App Store Connect machen bzw. bestätigen. *(Mit dem Trinkgeld ab Phase 18.1 neu zu entscheiden, Phase 19 Schritt 1.)*
+- **Veröffentlichung** über meinen eigenen Account im Apple Developer Program (Team `68SBFGA64J`, vorher war der Account meines Freundes geplant). Im App Store steht der Name meines Accounts als Anbieter. Die App ist kostenlos, ohne In-App-Käufe und ohne Werbung. *(Ab Phase 18.1 mit freiwilligem Trinkgeld per In-App-Kauf.)*
+- **Händlerstatus (EU):** "kein Händler", weil ich kein Geld mit der App verdiene. Die Angabe gilt für den ganzen Account, ich mache sie in App Store Connect. *(Mit dem Trinkgeld ab Phase 18.1 neu zu entscheiden, Phase 19 Schritt 1.)*
 - **Datenschutz und Support:** ein Abschnitt in der README auf GitHub. Die App erhebt keine Daten, alles bleibt auf dem iPhone.
 - **Buy Me a Coffee** (`https://buymeacoffee.com/leavanh`) nur in der README, nicht in der App: Apple lässt Trinkgeld an Entwickler in der App nur über In-App-Kauf zu (Richtlinie 3.1.1). Ein Link nach außen riskiert die Ablehnung, ein In-App-Kauf bräuchte Bankdaten und Verträge im Account und würde den Händlerstatus berühren. *(Ab Phase 18.1 gibt es ein Trinkgeld per In-App-Kauf, die Klärung mit dem Account steht in Phase 19.)*
 - **Lizenz:** keine Lizenzdatei. Das Repository ist öffentlich zum Lesen, alle Rechte vorbehalten (steht in der README). Schriften und Bilder behalten ihre eigenen Lizenzen.
-- **Copyright** im Store: "2026 Lea Schulz-Vanheyden". Als Anbieter steht der Account meines Freundes da, das darf abweichen.
+- **Copyright** im Store: "2026 Lea Schulz-Vanheyden".
 - **Name im Store:** "Hestia Habits". Auf dem Homescreen bleibt "Hestia".
-- **Daten beim Handywechsel:** Die Datenbank liegt im App-Ordner (Application Support) und ist nicht vom Backup ausgenommen. Sie kommt deshalb mit dem iCloud-Backup, einem Backup über den Mac und der direkten Übertragung beim Einrichten eines neuen iPhones mit, ebenso die Einstellungen (UserDefaults). Ein Abgleich über iCloud (CloudKit) zwischen mehreren Geräten gibt es in 1.0 nicht. Er wäre eine eigene spätere Phase, weil das Modell dafür angepasst werden muss (alle Felder optional oder mit Standardwert, Beziehungen optional) und der Account meines Freundes die iCloud-Berechtigung braucht.
+- **Daten beim Handywechsel:** Die Datenbank liegt im App-Ordner (Application Support) und ist nicht vom Backup ausgenommen. Sie kommt deshalb mit dem iCloud-Backup, einem Backup über den Mac und der direkten Übertragung beim Einrichten eines neuen iPhones mit, ebenso die Einstellungen (UserDefaults). Ein Abgleich über iCloud (CloudKit) zwischen mehreren Geräten gibt es in 1.0 nicht. Er wäre eine eigene spätere Phase, weil das Modell dafür angepasst werden muss (alle Felder optional oder mit Standardwert, Beziehungen optional) und die App die iCloud-Berechtigung braucht.
 
 **Umfang**
 - **Über entfernen:** `AboutSheet.swift`, `AboutSection` in `SettingsView`, die Texte dazu im Katalog, der Teil "Über Hestia" in `Phase14UITests`, Abschnitt 5.5 (Aufbau ohne Über). Die Lizenzdateien `OFL-*.txt` bleiben in "Copy Bundle Resources".
@@ -1388,7 +1388,7 @@ Jede Phase baut auf der vorherigen auf und ergibt eine App, die auf dem iPhone l
 - **Verschlüsselung:** `ITSAppUsesNonExemptEncryption = NO` in die Info.plist, damit App Store Connect nicht bei jedem Build fragt.
 - **Datenmodell versionieren:** Das heutige Modell wird `HestiaSchemaV1` (`VersionedSchema` mit `Habit`, `Completion`, `Pause`), dazu ein `SchemaMigrationPlan` ohne Stufen. Der `ModelContainer` startet mit diesem Plan. Spätere Änderungen am Modell kommen als V2 mit Migrationsstufe, damit nach einem Update keine Daten verloren gehen. Abschnitt 6 bekommt den Hinweis.
 - **Release Build prüfen:** Archiv baut ohne Warnungen, kein Entwicklercode und keine Startargumente im Release (alles hinter `#if DEBUG`), Version 1.0, Build 1.
-- **Signing:** *Verschoben nach Phase 19 (Schritt 2), weil die Team ID noch fehlt.* Team und Bundle ID auf den Account meines Freundes (Team ID von ihm). Die Bundle ID `de.vanheyden.Hestia` bleibt, falls sie in seinem Team frei ist.
+- **Signing:** Team `68SBFGA64J` (mein Account), Bundle ID `de.vanheyden.Hestia`, automatisches Signing. *Registrieren der Bundle ID und Prüfen des Archivs: Phase 19.*
 - **README.md** im Repository (Deutsch und Englisch): kurze Beschreibung mit Screenshot, Abschnitt **Datenschutz** ("Hestia erhebt, speichert und übermittelt keine personenbezogenen Daten. Alle Habits bleiben lokal auf dem Gerät."), Abschnitt **Support** (Issues auf GitHub), Schriften und Bildquellen mit Lizenz, Buy-Me-a-Coffee-Link. Das Repository muss dafür öffentlich sein.
 
 **Pflicht Testfälle**
@@ -1400,12 +1400,12 @@ Jede Phase baut auf der vorherigen auf und ergibt eine App, die auf dem iPhone l
 - [x] In den Einstellungen gibt es kein "Über" mehr.
 - [x] Meine Habits auf dem iPhone sind nach dem Update auf diese Version noch alle da.
 - [x] Die Datenbank liegt im App-Ordner und ist nicht vom Backup ausgenommen (per Unit Test geprüft, der Simulator kann kein iCloud-Backup wiederherstellen).
-- ~~Ein Archiv (Product › Archive) mit dem Team meines Freundes baut und lässt sich in Xcode ohne Fehler prüfen ("Validate App").~~ *Verschoben nach Phase 19, Schritt 2 (braucht die Team ID).*
+- ~~Ein Archiv (Product › Archive) mit meinem Team baut und lässt sich in Xcode ohne Fehler prüfen ("Validate App").~~ *Verschoben nach Phase 19, Schritt 3.*
 - [x] Die README ist auf GitHub öffentlich lesbar, mit Datenschutz, Support und Buy-Me-a-Coffee-Link.
 
 *Stand (Simulator iPhone 18 Pro): Über entfernt (`AboutSheet.swift`, Abschnitt in den Einstellungen, fünf Katalogtexte), `Phase14UITests` prüft, dass es keinen Abschnitt "Über" gibt. Neu: `PrivacyInfo.xcprivacy` (kein Tracking, keine Daten, UserDefaults mit `CA92.1`; sonst keine Required Reason APIs im Code), `ITSAppUsesNonExemptEncryption = NO`, `HestiaSchemaV1` mit `HestiaMigrationPlan`. Neue `SchemaMigrationTests`: ein ohne Schema Version angelegter Bestand (Habits, Erledigungen, Pausen) öffnet mit V1 ohne Verlust, die Datenbank liegt in Application Support und ist nicht vom Backup ausgenommen, Manifest und Verschlüsselungsangabe sind im Bundle. Unit Tests (304) grün. Release Build für iOS baut ohne Warnungen, Entwicklercode liegt hinter `#if DEBUG`, Version 1.0 (1). Die README ist auf GitHub ohne Anmeldung abrufbar (Repository und `raw` der README antworten mit 200).*
 
-*Habits auf dem iPhone nach dem Update: von mir geprüft, alle noch da. Signing auf das Team des Freundes und das Archiv mit "Validate App" sind nach Phase 19 verschoben, weil die Team ID noch fehlt (im Projekt steht bis dahin `68SBFGA64J`).*
+*Habits auf dem iPhone nach dem Update: von mir geprüft, alle noch da. Das Archiv mit "Validate App" ist nach Phase 19 verschoben. Im Projekt steht mein Team `68SBFGA64J`.*
 
 ---
 
@@ -1413,7 +1413,7 @@ Jede Phase baut auf der vorherigen auf und ergibt eine App, die auf dem iPhone l
 
 **Ziel:** Texte und Screenshots für den Store-Eintrag liegen fertig in `Store/`, auf Deutsch und Englisch.
 
-*Alles, was ich selbst in Xcode, App Store Connect und mit meinem Freund erledigen muss, steht jetzt in Phase 19.*
+*Alles, was ich selbst in Xcode, App Store Connect erledigen muss, steht jetzt in Phase 19.*
 
 **Ablauf**
 1. **Texte:** Die KI schlägt Untertitel (höchstens 30 Zeichen), Werbetext (170), Beschreibung (4000) und Keywords (100) auf Deutsch und Englisch vor, neutral ohne "du" und "Sie" wie in 4.8. Ich entscheide. Ablage: `Store/Texte.md`.
@@ -1644,30 +1644,28 @@ Jede Phase baut auf der vorherigen auf und ergibt eine App, die auf dem iPhone l
 
 **Ziel:** Hestia Habits steht im App Store, auf Deutsch und Englisch, mit Trinkgeld.
 
-Diese Phase mache **ich selbst** (bzw. mit meinem Freund), die KI baut hier nichts. Sie hilft nur, wenn ich frage, und trägt auf Zuruf Team ID und App ID im Projekt ein. Die Reihenfolge ist Pflicht.
+Diese Phase mache **ich selbst** über meinen eigenen Account, die KI baut hier nichts. Sie hilft nur, wenn ich frage, und trägt auf Zuruf die App ID im Projekt ein. Die Reihenfolge ist Pflicht.
 
-**Schritt 1: Mit meinem Freund klären (vor allem anderen)**
-- [ ] Er ist einverstanden, dass über seinen Account eine App **mit In-App-Käufen** erscheint.
-- [ ] **Geld landet bei ihm:** Die Trinkgelder zahlt Apple an das Bankkonto seines Accounts aus (abzüglich 15 % Provision im Small Business Program bzw. 30 % ohne). Wir klären, wie das Geld zu mir kommt und ob das für ihn steuerlich etwas ändert.
-- [ ] **Vertrag für kostenpflichtige Apps** (App Store Connect › Business, "Paid Apps Agreement") ist bei ihm aktiv, mit Bankverbindung und Steuerformularen. Ohne ihn lassen sich In-App-Käufe weder testen (außer im Simulator) noch verkaufen.
-- [ ] Wenn er noch nicht drin ist: Antrag auf das **App Store Small Business Program** (15 % statt 30 % Provision).
-- [ ] **Händlerstatus (EU):** Er entscheidet, ob "kein Händler" für seinen Account noch passt. Andere Entwickler mit Trinkgeld geben oft "kein Händler" an, weil sie damit kein Gewerbe betreiben. Mit Einnahmen ist das aber eine Grauzone (Digital Services Act), Apple prüft es nicht und berät nicht dazu. Die Angabe gilt für den ganzen Account, also auch für seine anderen Apps. Mit "kein Händler" bleibt die App in der EU verfügbar.
-- [ ] Er gibt mir seine **Team ID** (developer.apple.com › Account › Mitgliedschaft) und mich als Nutzer in seinem Team frei (Rolle "App-Manager" reicht für alles unten außer Verträgen und Bank).
+**Schritt 1: Account vorbereiten**
+- [x] Eigener Account im Apple Developer Program, das Team `68SBFGA64J` steht im Projekt. Die App läuft damit auf meinem iPhone, ein signiertes Archiv baut (29.12.2026).
+- [ ] **Bundle ID registrieren:** developer.apple.com › Account › Identifiers › "+" › App IDs › App, "Explicit" mit `de.vanheyden.Hestia`. Bisher signiert Xcode nur mit dem Sammelprofil `*`, damit gehen weder der App-Eintrag noch In-App-Käufe. Ist die ID vergeben, neue wählen und der KI sagen (Produkt IDs ändern sich mit, Phase 18.1).
+- [ ] **Vertrag für kostenpflichtige Apps** (App Store Connect › Business, "Paid Apps Agreement") annehmen, mit Bankverbindung und Steuerformularen. Ohne ihn lassen sich In-App-Käufe weder testen (außer im Simulator) noch verkaufen. Die Trinkgelder zahlt Apple auf dieses Konto aus.
+- [ ] Antrag auf das **App Store Small Business Program** (15 % statt 30 % Provision).
+- [ ] **Händlerstatus (EU):** entscheiden und in App Store Connect angeben. Mit Einnahmen aus Trinkgeld ist "kein Händler" eine Grauzone (Digital Services Act), Apple berät nicht dazu. Die Angabe gilt für den ganzen Account. Als Händlerin zeigt Apple meine Kontaktdaten (Anschrift, Telefon, E-Mail) in der EU öffentlich im Store.
 
-**Schritt 2: Signing und Archiv in Xcode** (aus Phase 17 verschoben)
-- [ ] In Xcode mit meiner Apple ID anmelden, die im Team meines Freundes ist (Xcode › Einstellungen › Accounts).
-- [ ] Projekt › Target Hestia › Signing & Capabilities: Team auf sein Team stellen, "Automatically manage signing" an. Bundle ID `de.vanheyden.Hestia` behalten, falls Xcode sie annimmt. Sonst neue Bundle ID wählen und der KI sagen (Produkt IDs ändern sich mit, Phase 18.1).
-- [ ] Schema auf "Any iOS Device", Product › Archive. Das Archiv baut ohne Fehler.
-- [ ] Im Organizer "Validate App": ohne Fehler.
-
-**Schritt 3: App in App Store Connect anlegen**
-- [ ] Meine Apps › "+" › Neue App: Plattform iOS, Name "Hestia Habits", Hauptsprache Deutsch, Bundle ID aus Schritt 2, SKU `hestia-habits`.
+**Schritt 2: App in App Store Connect anlegen**
+- [ ] Meine Apps › "+" › Neue App: Plattform iOS, Name "Hestia Habits", Hauptsprache Deutsch, Bundle ID aus Schritt 1, SKU `hestia-habits`.
 - [ ] Die **App ID** (Zahl unter App-Informationen › "Apple-ID") der KI geben bzw. selbst in die Konstante eintragen, damit "Hestia bewerten" erscheint (Phase 18.1).
 - [ ] App-Informationen: Kategorie Gesundheit & Fitness, zweite Kategorie Produktivität. Englisch (USA bzw. UK) als weitere Sprache hinzufügen.
 - [ ] Preis: kostenlos, Verfügbarkeit alle Länder.
 - [ ] App-Datenschutz: "Keine Daten erfasst". Datenschutz-URL und Support-URL: README auf GitHub.
 - [ ] Altersfreigabe: Fragebogen, alles "Nein" (4+).
 - [ ] Copyright: "2026 Lea Schulz-Vanheyden".
+
+**Schritt 3: Archiv prüfen**
+- [ ] Die App ID aus Schritt 2 ist im Projekt eingetragen, sonst fehlt "Hestia bewerten" im Archiv.
+- [ ] Schema auf "Any iOS Device", Product › Archive. Das Archiv baut ohne Fehler.
+- [ ] Im Organizer "Validate App": ohne Fehler (braucht den App-Eintrag aus Schritt 2).
 
 **Schritt 4: In-App-Käufe anlegen** (Monetarisierung › In-App-Käufe › "+")
 - [ ] Drei Käufe vom Typ **Verbrauchsartikel**, genau mit diesen Produkt IDs:
@@ -1687,7 +1685,7 @@ Diese Phase mache **ich selbst** (bzw. mit meinem Freund), die KI baut hier nich
 - [ ] Angaben für die Prüfung: Kontakt (Name, E-Mail, Telefon), "Anmeldung erforderlich" aus.
 
 **Schritt 6: TestFlight**
-- [ ] Archiv aus Schritt 2 im Organizer mit "Distribute App" › App Store Connect hochladen. Exportkonformität fragt nicht (steht in der Info.plist).
+- [ ] Archiv aus Schritt 3 im Organizer mit "Distribute App" › App Store Connect hochladen. Exportkonformität fragt nicht (steht in der Info.plist).
 - [ ] In TestFlight mich als interne Testerin eintragen, Build auf meinem iPhone installieren.
 - [ ] Einige Tage benutzen. Einmal ein Trinkgeld kaufen: In TestFlight ist das kostenlos (Sandbox), der Kauf muss mit "Danke!" durchgehen.
 - [ ] "Hestia bewerten" öffnet die Seite im App Store (vor der Freigabe zeigt sie evtl. noch "nicht verfügbar", das ist normal).
@@ -1699,6 +1697,6 @@ Diese Phase mache **ich selbst** (bzw. mit meinem Freund), die KI baut hier nich
 - [ ] Nach der Freigabe auf "Diese Version veröffentlichen" tippen.
 
 **Definition of Done**
-- [ ] Ein Archiv mit dem Team meines Freundes baut und lässt sich in Xcode ohne Fehler prüfen ("Validate App").
+- [ ] Ein Archiv mit meinem Team baut und lässt sich in Xcode ohne Fehler prüfen ("Validate App").
 - [ ] Die TestFlight Version lief einige Tage auf meinem iPhone ohne Probleme, ein Trinkgeld ließ sich kaufen.
 - [ ] Die App ist von Apple freigegeben und im App Store zu finden, die drei Trinkgelder sind verfügbar.
