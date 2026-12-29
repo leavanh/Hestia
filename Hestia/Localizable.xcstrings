@@ -478,6 +478,23 @@
       },
       "shouldTranslate" : false
     },
+    "Alle Habits, Erledigungen, Pausen und Einstellungen in einer Datei." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alle Habits, Erledigungen, Pausen und Einstellungen in einer Datei."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "All habits, completions, pauses and settings in one file."
+          }
+        }
+      }
+    },
     "Am %lld. des Monats" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -784,6 +801,125 @@
         }
       }
     },
+    "Daten" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Daten"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Data"
+          }
+        }
+      }
+    },
+    "Daten ersetzen?" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Daten ersetzen?"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Replace data?"
+          }
+        }
+      }
+    },
+    "Daten exportieren" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Daten exportieren"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Export data"
+          }
+        }
+      }
+    },
+    "Daten exportiert." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Daten exportiert."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Data exported."
+          }
+        }
+      }
+    },
+    "Daten importieren" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Daten importieren"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Import data"
+          }
+        }
+      }
+    },
+    "Daten importiert." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Daten importiert."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Data imported."
+          }
+        }
+      }
+    },
+    "Der Export hat nicht geklappt." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Export hat nicht geklappt."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The export did not work."
+          }
+        }
+      }
+    },
     "Der Habit erscheint nicht mehr in Heute. Historie in Kalender und Statistik behalten oder löschen? Gelöschte Historie lässt sich nicht wiederherstellen." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -801,6 +937,23 @@
         }
       }
     },
+    "Der Import hat nicht geklappt. Die bisherigen Daten sind unverändert." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Import hat nicht geklappt. Die bisherigen Daten sind unverändert."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The import did not work. The existing data is unchanged."
+          }
+        }
+      }
+    },
     "Der Kauf hat nicht geklappt." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -814,6 +967,57 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "The purchase did not go through."
+          }
+        }
+      }
+    },
+    "Die Datei ist kein gültiger Export von Hestia." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Datei ist kein gültiger Export von Hestia."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The file is not a valid Hestia export."
+          }
+        }
+      }
+    },
+    "Die Datei lässt sich nicht lesen." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Datei lässt sich nicht lesen."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The file cannot be read."
+          }
+        }
+      }
+    },
+    "Die Datei stammt aus einer neueren Version von Hestia." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Datei stammt aus einer neueren Version von Hestia."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The file comes from a newer version of Hestia."
           }
         }
       }
@@ -962,6 +1166,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Completions"
+          }
+        }
+      }
+    },
+    "Ersetzen" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ersetzen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Replace"
           }
         }
       }
@@ -1642,6 +1863,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "On track."
+          }
+        }
+      }
+    },
+    "In der Datei: %@. Alle vorhandenen Habits, Erledigungen, Pausen und Einstellungen werden unwiderruflich ersetzt." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In der Datei: %@. Alle vorhandenen Habits, Erledigungen, Pausen und Einstellungen werden unwiderruflich ersetzt."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In the file: %@. All existing habits, completions, pauses and settings will be permanently replaced."
           }
         }
       }

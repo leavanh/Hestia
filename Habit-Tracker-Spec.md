@@ -25,11 +25,11 @@ Ein persönlicher Habit Tracker für das iPhone. Ab Phase 8 im Stil von Hermes A
 | Mindestversion | iOS 26 (neueste Version, Liquid Glass verfügbar) |
 | Technik | Xcode, Swift, SwiftUI, SwiftData |
 | Nutzer | Nur ich, kein Login |
-| Daten | Nur lokal auf dem Gerät, kein Sync, kein Export |
+| Daten | Nur lokal auf dem Gerät, kein Sync. Ab Phase 18.6 Export und Import als Datei (5.5) |
 | Sprache der App | Deutsch. Ab Phase 16 Deutsch und Englisch, Wahl über die Sprachwahl von iOS (5.5) |
 | Darstellung | Hell und Dunkel (folgt der Systemeinstellung). Ab Phase 14 in den Einstellungen wählbar: System, Hell oder Dunkel (5.5) |
 
-**Bewusst nicht enthalten:** Erinnerungen, Notizen, Messwerte, negative Habits, Überspringen von Tagen, Widgets, Export, Haptik, Animationen über Standard hinaus, jährliche Habits.
+**Bewusst nicht enthalten:** Erinnerungen, Notizen, Messwerte, negative Habits, Überspringen von Tagen, Widgets, Haptik, Animationen über Standard hinaus, jährliche Habits.
 
 *Ausnahme ab Phase 10:* ein kurzer **Zusatz** am Habit (höchstens 24 Zeichen, z.B. "20 Min"). Das ist eine Beschriftung, kein Notizfeld und kein Messwert. Es wird nichts damit gerechnet.
 
@@ -403,6 +403,7 @@ Die App gibt es auf Deutsch (Entwicklungssprache) und Englisch, alle Texte stehe
 | Beenden | Habit beenden, Historie | End habit, history |
 | Unterstützen (ab Phase 18.1) | Hestia unterstützen · Trinkgeld · Klein · Mittel · Groß | Support Hestia · Tip · Small · Medium · Large |
 | Bewerten (ab Phase 18.1) | Hestia bewerten | Rate Hestia |
+| Daten (ab Phase 18.6) | Daten exportieren · Daten importieren · Ersetzen | Export data · Import data · Replace |
 | Statusmarke (ab Phase 18.1) | Statusmarke · Anzeigen · Ausblenden | Status mark · Show · Hide |
 
 **Regeln**
@@ -518,7 +519,7 @@ Speichern nur möglich, wenn Name nicht leer.
 - Beendete Habits haben keinen Platz in den Einstellungen (3.9).
 - **Entwickler** (nur in Debug Builds im Simulator sichtbar, ab Phase 16.1 nicht mehr auf dem iPhone): "Testdaten erzeugen" und "Alle Daten zurücksetzen". Startargumente für Vorschauen und UI Tests: `-HestiaSampleData` und dazu `-HestiaSamplePauses` (Lesen war vorgestern und gestern pausiert, Sport hat eine geplante Pause ab übermorgen).
 - **Fuß (ab Phase 12):** Ganz unten steht linksbündig die Wortmarke `HESTIA / HABITS` (zweizeilig, Barlow Condensed Regular, 56 pt, Versalien, Farbe `inkSecondary`) und darunter die Version in Rolle `meta`. Sie ist der einzige Ort der Wortmarke in der App und kein Button. **Ab Phase 14:** Rechts neben der Wortmarke steht klein dieselbe Figur wie in Heute ohne Habits (die Vestalin, 5.2), 80 pt hoch und damit etwas niedriger als die zwei Zeilen der Wortmarke, mit der Grundlinie von "HABITS" ausgerichtet. Sie ist dekorativ und für VoiceOver ausgeblendet.
-- **Aufbau ab Phase 14** (von oben nach unten): Titel "Einstellungen", Abschnitt **Pausen** (wie bisher), Abschnitt **Kalender** (Wochenbeginn, ab Phase 15 Zeiträume), Abschnitt **Anzeige** (Darstellung, ab Phase 16 Sprache, ab Phase 18.1 Statusmarke), ab Phase 18.1 Abschnitt **Hestia** (Bewerten, Unterstützen), in Debug Builds im Simulator **Entwickler**, ganz unten der Fuß. Alle Abschnitte sind `PaperSection`, es gibt keine neuen Bausteine.
+- **Aufbau ab Phase 14** (von oben nach unten): Titel "Einstellungen", Abschnitt **Pausen** (wie bisher), Abschnitt **Kalender** (Wochenbeginn, ab Phase 15 Zeiträume), Abschnitt **Anzeige** (Darstellung, ab Phase 16 Sprache, ab Phase 18.1 Statusmarke), ab Phase 18.6 Abschnitt **Daten** (Export, Import), ab Phase 18.1 Abschnitt **Hestia** (Bewerten, Unterstützen), in Debug Builds im Simulator **Entwickler**, ganz unten der Fuß. Alle Abschnitte sind `PaperSection`, es gibt keine neuen Bausteine.
 - **Darstellung (ab Phase 14):** `SegmentedChoice` mit "System", "Hell", "Dunkel", Voreinstellung "System". Die Wahl gilt sofort für die ganze App samt Sheets (`.preferredColorScheme` an der Wurzel, `nil` bei System). Gespeichert in UserDefaults (`@AppStorage`, Schlüssel `HestiaAppearance`). Der Startbildschirm folgt weiter dem System, das lässt iOS nicht anders zu.
 - **Wochenbeginn (ab Phase 14):** `SegmentedChoice` mit "Automatisch", "Montag", "Sonntag", Voreinstellung "Automatisch" (ab Phase 18.2 heißt "Automatisch" wie bei Darstellung "System", gespeicherter Wert bleibt `automatic`). Automatisch übernimmt den ersten Wochentag aus den Systemeinstellungen (`Locale.current`, iOS: Allgemein › Sprache & Region › Erster Wochentag). Gespeichert in UserDefaults (Schlüssel `HestiaFirstWeekday`).
   - Bei rollierenden Zeiträumen ändert der Wochenbeginn **nur die Anzeige**, nie die Rechnung. Status, Streaks und Quoten bleiben gleich. Ab Phase 15 legt er bei Zeiträumen "Kalender" auch fest, wann eine Woche für die Rechnung beginnt (3.5).
@@ -528,6 +529,7 @@ Speichern nur möglich, wenn Name nicht leer.
 - **Zeiträume (ab Phase 15):** `SegmentedChoice` mit "Rollierend" und "Kalender", Voreinstellung "Rollierend" (wie bisher). Darunter in Rolle `meta` eine Zeile, die die gewählte Variante erklärt: "Die letzten 7 bzw. 30 Tage" oder "Die laufende Woche bzw. der laufende Monat". Gilt für alle Habits mit Rhythmus pro Woche und pro Monat (3.5). Gespeichert in UserDefaults (Schlüssel `HestiaPeriods`). Ein Wechsel rechnet Status, Streaks und Quoten auch für die Vergangenheit neu (wie 3.10), gespeicherte Erledigungen ändern sich nicht.
 - **Sprache (ab Phase 16):** Zeile "Sprache" im Abschnitt Anzeige, rechts die aktuelle Sprache der App in ihrem eigenen Namen ("Deutsch", "English"), dahinter ein Pfeil nach außen. Tippen öffnet die Seite der App in den iOS Einstellungen (`UIApplication.openSettingsURLString`), dort wählt man die Sprache. Es gibt keinen eigenen Umschalter in der App. iOS zeigt die Sprachwahl erst, wenn die App mehr als eine Sprache mitbringt.
 - **Statusmarke (ab Phase 18.1):** `SegmentedChoice` "Anzeigen" / "Ausblenden" im Abschnitt Anzeige, Voreinstellung "Anzeigen", Schlüssel `HestiaShowStatusMark`. Blendet nur die Marke am Icon aus, nie den Status selbst (Phase 18.1).
+- **Daten (ab Phase 18.6):** Zeilen "Daten exportieren" (alles als JSON Datei über den Dateidialog von iOS) und "Daten importieren" (ersetzt nach Rückfrage den ganzen Bestand). Einzelheiten in Phase 18.6.
 - **Hestia (ab Phase 18.1):** Zeilen "Hestia bewerten" (Bewertungsseite im App Store, erst sichtbar mit App ID) und "Hestia unterstützen" (Sheet mit Trinkgeld Klein, Mittel, Groß per In-App-Kauf). Einzelheiten in Phase 18.1.
 
 ---
@@ -1607,6 +1609,34 @@ Jede Phase baut auf der vorherigen auf und ergibt eine App, die auf dem iPhone l
 - [x] Im Kalender (Tab und Detail) wechselt Wischen den Monat.
 
 *Stand (Simulator iPhone 18 Pro, Testdaten): Lesen über das Kontextmenü pausiert, danach zeigt das Menü "Pause beenden" (Symbol `play`), nach dem Antippen ist Lesen wieder in der Hauptliste und abhakbar, die heute begonnene Pause ist entfallen. Im Detail wechselt Wischen über den Kalender den Monat, ohne die Seite zu schließen; senkrecht scrollt die Seite weiter, außerhalb des Kalenders führt Wischen zurück. Unit Tests (319, neu drei in `HabitLifecycleTests`) und alle 15 UI Tests grün.*
+
+---
+
+### Phase 18.6: Export und Import
+
+**Ziel:** Alle Daten lassen sich als Datei sichern und wieder einlesen, z.B. auf einem anderen iPhone.
+
+**Entschieden** (überholt "kein Export" aus Abschnitt 1)
+- **Eine JSON Datei** mit allen Habits samt Erledigungen, Pausen und den vier Einstellungen aus Abschnitt 6. Name "Hestia 2026-12-29.json", der Ort wird im Dateidialog von iOS gewählt.
+- **Import ersetzt alles**, es wird nicht zusammengeführt. Vorher fragt ein Dialog nach und nennt die Zahl der Habits in der Datei.
+- **Erst prüfen, dann ersetzen:** Die Datei wird vollständig geprüft, bevor sich etwas ändert. Ist sie ungültig, bleibt der Bestand, wie er ist.
+- **Tage ohne Zeitzone** ("2026-10-12"), damit Erledigungen beim Import in einer anderen Zeitzone auf ihrem Tag bleiben.
+- **Version im Format** (`version: 1`). Dateien aus einer neueren Version lehnt die App mit eigener Meldung ab. Kommt ein Feld am Modell dazu, muss es auch in `Backup`.
+
+**Umfang**
+- `Backup` (Format, Lesen, Schreiben) und `BackupStore` (Export, Prüfung, Ersetzen) in `Hestia/Models`.
+- Einstellungen, Abschnitt "Daten" (`DataSection`) zwischen Anzeige und Hestia. Identifier: `settings-export`, `settings-import`, `settings-data-message`.
+
+**Pflicht Testfälle**
+- Unit Tests: Export und Import ergeben denselben Bestand, auch bei erneutem Import. Tage bleiben in anderen Zeitzonen gleich. Ungültige und neuere Dateien werden abgelehnt.
+- Keine neuen UI Tests.
+
+**Definition of Done**
+- [x] "Daten exportieren" legt eine Datei am gewählten Ort ab.
+- [x] "Daten importieren" stellt nach der Rückfrage genau diesen Stand wieder her.
+- [x] Eine fremde oder kaputte Datei ändert nichts und zeigt eine Meldung.
+
+*Stand (Simulator iPhone 18 Pro, Testdaten): Export legt "Hestia 2026-12-29.json" mit 17 Habits und 355 Erledigungen ab, der Import stellt sie nach der Rückfrage wieder her und setzt die geänderte Statusmarke zurück. Eine fremde JSON Datei wird mit Meldung abgelehnt. Unit Tests (323, neu vier in `BackupTests`) und alle 15 UI Tests (iPhone 18 Pro Max und iPhone 17) grün.*
 
 ---
 

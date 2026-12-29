@@ -8,7 +8,7 @@ Auf Deutsch und Englisch, ab iOS 26.
 
 ## Datenschutz
 
-Hestia erhebt, speichert und übermittelt keine personenbezogenen Daten. Alle Habits, Erledigungen, Pausen und Einstellungen liegen nur auf dem iPhone. Es gibt kein Konto, keinen Server, keine Analyse und kein Tracking. Die Daten sind Teil des normalen iPhone-Backups (iCloud oder Mac) und kommen so auch auf ein neues iPhone mit. Darauf habe ich keinen Zugriff.
+Hestia erhebt, speichert und übermittelt keine personenbezogenen Daten. Alle Habits, Erledigungen, Pausen und Einstellungen liegen nur auf dem iPhone. Es gibt kein Konto, keinen Server, keine Analyse und kein Tracking. Die Daten sind Teil des normalen iPhone-Backups (iCloud oder Mac) und kommen so auch auf ein neues iPhone mit. Zusätzlich lassen sie sich in den Einstellungen als Datei exportieren und wieder importieren, den Ort der Datei bestimmt man selbst. Auf nichts davon habe ich Zugriff.
 
 ## Support
 
@@ -37,7 +37,7 @@ In English and German, iOS 26 or later.
 
 ### Privacy
 
-Hestia does not collect, store or transmit any personal data. All habits, completions, pauses and settings stay on the iPhone. There is no account, no server, no analytics and no tracking. The data is part of the regular iPhone backup (iCloud or Mac) and moves to a new iPhone that way. I have no access to it.
+Hestia does not collect, store or transmit any personal data. All habits, completions, pauses and settings stay on the iPhone. There is no account, no server, no analytics and no tracking. The data is part of the regular iPhone backup (iCloud or Mac) and moves to a new iPhone that way. The data can also be exported to a file and imported again in the settings, and you choose where that file is stored. I have no access to any of it.
 
 ### Support
 

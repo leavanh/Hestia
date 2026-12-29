@@ -1,7 +1,7 @@
 import SwiftData
 import SwiftUI
 
-/// Einstellungen (Spezifikation 5.5): Pausen, Kalender, Anzeige, Hestia, in Debug Builds im Simulator der
+/// Einstellungen (Spezifikation 5.5): Pausen, Kalender, Anzeige, Daten, Hestia, in Debug Builds im Simulator der
 /// Entwicklerbereich und ganz unten der Fuß.
 struct SettingsView: View {
     var body: some View {
@@ -12,6 +12,7 @@ struct SettingsView: View {
                     PausesSection()
                     CalendarSection()
                     DisplaySection()
+                    DataSection()
                     HestiaSection()
                     #if DEBUG && targetEnvironment(simulator)
                     // Startargument für Store Screenshots: ohne Entwicklerbereich.
@@ -139,11 +140,11 @@ private struct HestiaSection: View {
     var body: some View {
         PaperSection(title: "Hestia") {
             if let reviewURL = ReviewLink.url() {
-                row("Hestia bewerten", symbol: "arrow.up.right", identifier: "settings-rate") {
+                SettingsRow("Hestia bewerten", symbol: "arrow.up.right", identifier: "settings-rate") {
                     openURL(reviewURL)
                 }
             }
-            row("Hestia unterstützen", symbol: "chevron.right", identifier: "settings-support") {
+            SettingsRow("Hestia unterstützen", symbol: "chevron.right", identifier: "settings-support") {
                 isSupporting = true
             }
         }
@@ -151,8 +152,23 @@ private struct HestiaSection: View {
             SupportSheet()
         }
     }
+}
 
-    private func row(_ title: LocalizedStringKey, symbol: String, identifier: String, action: @escaping () -> Void) -> some View {
+/// Zeile zum Antippen in den Einstellungen: Text links, Symbol rechts.
+struct SettingsRow: View {
+    let title: LocalizedStringKey
+    let symbol: String
+    let identifier: String
+    let action: () -> Void
+
+    init(_ title: LocalizedStringKey, symbol: String, identifier: String, action: @escaping () -> Void) {
+        self.title = title
+        self.symbol = symbol
+        self.identifier = identifier
+        self.action = action
+    }
+
+    var body: some View {
         Button(action: action) {
             HStack(spacing: Theme.controlSpacing) {
                 Text(title)
@@ -224,7 +240,7 @@ private struct PausesSection: View {
 
     /// Nur laufende und geplante Pausen, die laufenden zuerst. Vergangene Pausen stehen nicht in der Liste.
     private func listedPauses(today: Date) -> [Pause] {
-        pauses.filter { engine.phase(of: $0.range, today: today) != .over && !$0.habits.isEmpty }
+        pauses.filter { $0.modelContext != nil && engine.phase(of: $0.range, today: today) != .over && !$0.habits.isEmpty }
     }
 
     var body: some View {
