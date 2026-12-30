@@ -1688,27 +1688,27 @@ Diese Phase mache **ich selbst** über meinen eigenen Account, die KI baut hier 
 
 **Schritt 3: Archiv prüfen**
 - [x] Die App ID aus Schritt 2 ist im Projekt eingetragen, sonst fehlt "Hestia bewerten" im Archiv.
-- [ ] Schema auf "Any iOS Device", Product › Archive. Das Archiv baut ohne Fehler.
-- [ ] Im Organizer "Validate App": ohne Fehler (braucht den App-Eintrag aus Schritt 2).
+- [x] Schema auf "Any iOS Device", Product › Archive. Das Archiv baut ohne Fehler.
+- [x] Im Organizer "Validate App": ohne Fehler (braucht den App-Eintrag aus Schritt 2). *(30.12.2026 über `xcodebuild`, ohne Fehler und Warnungen.)*
 
 **Schritt 4: Store-Eintrag ausfüllen** (Version 1.0, Deutsch und Englisch)
 - [x] Untertitel (jeweils Variante A), Werbetext, Beschreibung, Keywords aus `Store/Texte.md`.
 - [x] Screenshots 6,9 Zoll aus `Store/Screenshots/` (Apple verkleinert sie für andere Größen selbst).
-- [ ] Angaben für die Prüfung: Kontakt (Name, E-Mail, Telefon) trage ich vor dem Einreichen ein. "Anmeldung erforderlich" ist aus.
+- [x] Angaben für die Prüfung: Kontakt (Name, E-Mail, Telefon) ist eingetragen, "Anmeldung erforderlich" ist aus.
 
 **Schritt 5: TestFlight**
-- [ ] Archiv aus Schritt 3 im Organizer mit "Distribute App" › App Store Connect hochladen. Exportkonformität fragt nicht (steht in der Info.plist).
-- [ ] In TestFlight mich als interne Testerin eintragen, Build auf meinem iPhone installieren.
-- [ ] Einige Tage benutzen.
+- [x] Archiv aus Schritt 3 im Organizer mit "Distribute App" › App Store Connect hochladen. Exportkonformität fragt nicht (steht in der Info.plist). *(1.0, Build 1, hochgeladen am 30.12.2026 aus `b98182f`. Der nächste Upload braucht Build 2.)*
+- ~~In TestFlight mich als interne Testerin eintragen, Build auf meinem iPhone installieren.~~ *Entfällt: Ich habe die App schon wochenlang auf meinem iPhone getestet.*
+- [x] Einige Tage benutzen. *(Ohne TestFlight, direkt aus Xcode installiert.)*
 - [ ] "Hestia bewerten" öffnet die Seite im App Store (vor der Freigabe zeigt sie evtl. noch "nicht verfügbar", das ist normal).
 
 **Schritt 6: Einreichen und veröffentlichen**
-- [ ] Unter Version 1.0 den Build auswählen.
+- [x] Unter Version 1.0 den Build auswählen. *(Build 1)*
 - [x] Veröffentlichung: "Diese Version manuell freigeben".
-- [ ] Zur Prüfung einreichen. Bei Rückfragen von Apple antworte ich im Resolution Center (die KI hilft beim Formulieren).
+- [x] Zur Prüfung einreichen. *(1.0, Build 1, eingereicht am 30.12.2026.)* Bei Rückfragen von Apple antworte ich im Resolution Center (die KI hilft beim Formulieren).
 - [ ] Nach der Freigabe auf "Diese Version veröffentlichen" tippen.
 
 **Definition of Done**
-- [ ] Ein Archiv mit meinem Team baut und lässt sich in Xcode ohne Fehler prüfen ("Validate App").
-- [ ] Die TestFlight Version lief einige Tage auf meinem iPhone ohne Probleme.
+- [x] Ein Archiv mit meinem Team baut und lässt sich in Xcode ohne Fehler prüfen ("Validate App").
+- [x] Die App lief wochenlang auf meinem iPhone (ohne TestFlight).
 - [ ] Die App ist von Apple freigegeben und im App Store zu finden.
