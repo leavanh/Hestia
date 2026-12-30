@@ -2,9 +2,8 @@ import Foundation
 
 /// Bewertungsseite im App Store (Spezifikation Phase 18.1).
 nonisolated enum ReviewLink {
-    /// Die Apple ID der App aus App Store Connect. Leer, solange die App dort nicht angelegt ist (Phase 19), dann
-    /// gibt es keine Bewertungszeile.
-    static let appID = ""
+    /// Die Apple ID der App aus App Store Connect. Ohne sie gibt es keine Bewertungszeile.
+    static let appID = "6854181989"
 
     /// Seite zum Schreiben einer Bewertung. Ohne App ID gibt es keine URL.
     static func url(appID: String = ReviewLink.appID) -> URL? {

@@ -1675,26 +1675,26 @@ Diese Phase mache **ich selbst** über meinen eigenen Account, die KI baut hier 
 **Schritt 1: Account vorbereiten**
 - [x] Eigener Account im Apple Developer Program, das Team `68SBFGA64J` steht im Projekt. Die App läuft damit auf meinem iPhone, ein signiertes Archiv baut (29.12.2026).
 - [x] **Bundle ID registriert:** `de.vanheyden.Hestia` als feste App ID "Hestia Habits" (29.12.2026).
-- [ ] **Händlerstatus (EU):** in App Store Connect angeben, geplant ist "kein Händler". Die Einschätzung treffe ich selbst. Ohne Angabe erscheint die App nicht in der EU. Als Nichthändlerin muss ich keine Kontaktdaten für den Store angeben, mein Name steht als Anbieter da.
+- [x] **Händlerstatus (EU):** "kein Händler" angegeben (30.12.2026). Als Nichthändlerin muss ich keine Kontaktdaten für den Store angeben, mein Name steht als Anbieter da.
 
 **Schritt 2: App in App Store Connect anlegen**
-- [ ] Meine Apps › "+" › Neue App: Plattform iOS, Name "Hestia Habits", Hauptsprache Deutsch, Bundle ID aus Schritt 1, SKU `hestia-habits`.
-- [ ] Die **App ID** (Zahl unter App-Informationen › "Apple-ID") der KI geben bzw. selbst in die Konstante eintragen, damit "Hestia bewerten" erscheint (Phase 18.1).
-- [ ] App-Informationen: Kategorie Gesundheit & Fitness, zweite Kategorie Produktivität. Englisch (USA bzw. UK) als weitere Sprache hinzufügen.
-- [ ] Preis: kostenlos, Verfügbarkeit alle Länder.
-- [ ] App-Datenschutz: "Keine Daten erfasst". Datenschutz-URL und Support-URL: README auf GitHub.
-- [ ] Altersfreigabe: Fragebogen, alles "Nein" (4+).
-- [ ] Copyright: "2026 Lea Schulz-Vanheyden".
+- [x] Meine Apps › "+" › Neue App: Plattform iOS, Name "Hestia Habits", Hauptsprache Deutsch, Bundle ID aus Schritt 1, SKU `hestia-habits`.
+- [x] Die **App ID** `6854181989` steht in `ReviewLink.appID`, damit erscheint "Hestia bewerten" (Phase 18.1).
+- [x] App-Informationen: Kategorie Gesundheit & Fitness, zweite Kategorie Produktivität. Englisch (USA) als weitere Sprache. Inhaltsrechte: fremde Inhalte mit den nötigen Rechten (Schriften OFL 1.1, Stiche gemeinfrei). Kein reguliertes Medizinprodukt.
+- [x] Preis: kostenlos. Verfügbarkeit: alle Länder außer Festlandchina (dort sind zusätzliche Nachweise nötig). Nicht für Mac und Vision Pro.
+- [x] App-Datenschutz: "Keine Daten erfasst", veröffentlicht. Datenschutz-URL: README auf GitHub, Support-URL: Issues auf GitHub.
+- [x] Altersfreigabe: **13+**. Der Fackelträger ("Heute" ohne Habits) ist unbekleidet, deshalb "selten Nacktheit", alles andere "Nein". Für 4+ müsste das Bild ersetzt werden, es bleibt aber.
+- [x] Copyright: "2026 Lea Schulz-Vanheyden".
 
 **Schritt 3: Archiv prüfen**
-- [ ] Die App ID aus Schritt 2 ist im Projekt eingetragen, sonst fehlt "Hestia bewerten" im Archiv.
+- [x] Die App ID aus Schritt 2 ist im Projekt eingetragen, sonst fehlt "Hestia bewerten" im Archiv.
 - [ ] Schema auf "Any iOS Device", Product › Archive. Das Archiv baut ohne Fehler.
 - [ ] Im Organizer "Validate App": ohne Fehler (braucht den App-Eintrag aus Schritt 2).
 
 **Schritt 4: Store-Eintrag ausfüllen** (Version 1.0, Deutsch und Englisch)
-- [ ] Untertitel, Werbetext, Beschreibung, Keywords aus `Store/Texte.md`.
-- [ ] Screenshots 6,9 Zoll aus `Store/Screenshots/` (Apple verkleinert sie für andere Größen selbst).
-- [ ] Angaben für die Prüfung: Kontakt (Name, E-Mail, Telefon), "Anmeldung erforderlich" aus.
+- [x] Untertitel (jeweils Variante A), Werbetext, Beschreibung, Keywords aus `Store/Texte.md`.
+- [x] Screenshots 6,9 Zoll aus `Store/Screenshots/` (Apple verkleinert sie für andere Größen selbst).
+- [ ] Angaben für die Prüfung: Kontakt (Name, E-Mail, Telefon) trage ich vor dem Einreichen ein. "Anmeldung erforderlich" ist aus.
 
 **Schritt 5: TestFlight**
 - [ ] Archiv aus Schritt 3 im Organizer mit "Distribute App" › App Store Connect hochladen. Exportkonformität fragt nicht (steht in der Info.plist).
@@ -1704,7 +1704,7 @@ Diese Phase mache **ich selbst** über meinen eigenen Account, die KI baut hier 
 
 **Schritt 6: Einreichen und veröffentlichen**
 - [ ] Unter Version 1.0 den Build auswählen.
-- [ ] Veröffentlichung: "Diese Version manuell freigeben".
+- [x] Veröffentlichung: "Diese Version manuell freigeben".
 - [ ] Zur Prüfung einreichen. Bei Rückfragen von Apple antworte ich im Resolution Center (die KI hilft beim Formulieren).
 - [ ] Nach der Freigabe auf "Diese Version veröffentlichen" tippen.
 

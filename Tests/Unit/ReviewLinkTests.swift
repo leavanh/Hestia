@@ -12,7 +12,9 @@ struct ReviewLinkTests {
     @Test func noAppIDMeansNoReviewURL() {
         #expect(ReviewLink.url(appID: "") == nil)
         #expect(ReviewLink.url(appID: "abc") == nil)
-        // Solange die App nicht in App Store Connect angelegt ist, ist die Konstante leer.
-        #expect(ReviewLink.url() == ReviewLink.url(appID: ReviewLink.appID))
+    }
+
+    @Test func projectHasAnAppID() {
+        #expect(ReviewLink.url() != nil)
     }
 }
