@@ -14,10 +14,6 @@ Hestia erhebt, speichert und übermittelt keine personenbezogenen Daten. Alle Ha
 
 Fragen, Fehler oder Wünsche bitte als [Issue auf GitHub](https://github.com/leavanh/Hestia/issues).
 
-## Unterstützen
-
-Hestia ist kostenlos und bleibt es. Wer mag, kann mir einen Kaffee ausgeben: [buymeacoffee.com/leavanh](https://buymeacoffee.com/leavanh)
-
 ## Schriften und Bilder
 
 - Schriften: [Barlow Condensed](https://github.com/jpt/barlow), [Antonio](https://github.com/vernnobile/antonioFont) und [Geist Mono](https://github.com/vercel/geist-font), alle unter der SIL Open Font License 1.1. Die Lizenztexte liegen in [`Hestia/Design/Fonts`](Hestia/Design/Fonts).
@@ -42,10 +38,6 @@ Hestia does not collect, store or transmit any personal data. All habits, comple
 ### Support
 
 Questions, bugs or ideas: please open an [issue on GitHub](https://github.com/leavanh/Hestia/issues).
-
-### Support the app
-
-Hestia is free and will stay free. If you like it, you can buy me a coffee: [buymeacoffee.com/leavanh](https://buymeacoffee.com/leavanh)
 
 ### Fonts and images
 

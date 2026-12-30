@@ -40,7 +40,6 @@ struct HestiaApp: App {
         WindowGroup {
             RootView()
                 .modifier(AppSettingsModifier())
-                .task { await TipStore.finishUpdates() }
         }
         .modelContainer(container)
     }

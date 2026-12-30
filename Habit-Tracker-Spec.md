@@ -401,7 +401,6 @@ Die App gibt es auf Deutsch (Entwicklungssprache) und Englisch, alle Texte stehe
 | Kalenderwoche | KW 41 | W41 |
 | Weitere (Abschnitt in Heute, ab Phase 18.2) | Nicht fällig | Not due |
 | Beenden | Habit beenden, Historie | End habit, history |
-| Unterstützen (ab Phase 18.1) | Hestia unterstützen · Trinkgeld · Klein · Mittel · Groß | Support Hestia · Tip · Small · Medium · Large |
 | Bewerten (ab Phase 18.1) | Hestia bewerten | Rate Hestia |
 | Daten (ab Phase 18.6) | Daten exportieren · Daten importieren · Ersetzen | Export data · Import data · Replace |
 | Statusmarke (ab Phase 18.1) | Statusmarke · Anzeigen · Ausblenden | Status mark · Show · Hide |
@@ -519,7 +518,7 @@ Speichern nur möglich, wenn Name nicht leer.
 - Beendete Habits haben keinen Platz in den Einstellungen (3.9).
 - **Entwickler** (nur in Debug Builds im Simulator sichtbar, ab Phase 16.1 nicht mehr auf dem iPhone): "Testdaten erzeugen" und "Alle Daten zurücksetzen". Startargumente für Vorschauen und UI Tests: `-HestiaSampleData` und dazu `-HestiaSamplePauses` (Lesen war vorgestern und gestern pausiert, Sport hat eine geplante Pause ab übermorgen).
 - **Fuß (ab Phase 12):** Ganz unten steht linksbündig die Wortmarke `HESTIA / HABITS` (zweizeilig, Barlow Condensed Regular, 56 pt, Versalien, Farbe `inkSecondary`) und darunter die Version in Rolle `meta`. Sie ist der einzige Ort der Wortmarke in der App und kein Button. **Ab Phase 14:** Rechts neben der Wortmarke steht klein dieselbe Figur wie in Heute ohne Habits (die Vestalin, 5.2), 80 pt hoch und damit etwas niedriger als die zwei Zeilen der Wortmarke, mit der Grundlinie von "HABITS" ausgerichtet. Sie ist dekorativ und für VoiceOver ausgeblendet.
-- **Aufbau ab Phase 14** (von oben nach unten): Titel "Einstellungen", Abschnitt **Pausen** (wie bisher), Abschnitt **Kalender** (Wochenbeginn, ab Phase 15 Zeiträume), Abschnitt **Anzeige** (Darstellung, ab Phase 16 Sprache, ab Phase 18.1 Statusmarke), ab Phase 18.6 Abschnitt **Daten** (Export, Import), ab Phase 18.1 Abschnitt **Hestia** (Bewerten, Unterstützen), in Debug Builds im Simulator **Entwickler**, ganz unten der Fuß. Alle Abschnitte sind `PaperSection`, es gibt keine neuen Bausteine.
+- **Aufbau ab Phase 14** (von oben nach unten): Titel "Einstellungen", Abschnitt **Pausen** (wie bisher), Abschnitt **Kalender** (Wochenbeginn, ab Phase 15 Zeiträume), Abschnitt **Anzeige** (Darstellung, ab Phase 16 Sprache, ab Phase 18.1 Statusmarke), ab Phase 18.6 Abschnitt **Daten** (Export, Import), ab Phase 18.1 Abschnitt **Hestia** (Bewerten, erst sichtbar mit App ID), in Debug Builds im Simulator **Entwickler**, ganz unten der Fuß. Alle Abschnitte sind `PaperSection`, es gibt keine neuen Bausteine.
 - **Darstellung (ab Phase 14):** `SegmentedChoice` mit "System", "Hell", "Dunkel", Voreinstellung "System". Die Wahl gilt sofort für die ganze App samt Sheets (`.preferredColorScheme` an der Wurzel, `nil` bei System). Gespeichert in UserDefaults (`@AppStorage`, Schlüssel `HestiaAppearance`). Der Startbildschirm folgt weiter dem System, das lässt iOS nicht anders zu.
 - **Wochenbeginn (ab Phase 14):** `SegmentedChoice` mit "Automatisch", "Montag", "Sonntag", Voreinstellung "Automatisch" (ab Phase 18.2 heißt "Automatisch" wie bei Darstellung "System", gespeicherter Wert bleibt `automatic`). Automatisch übernimmt den ersten Wochentag aus den Systemeinstellungen (`Locale.current`, iOS: Allgemein › Sprache & Region › Erster Wochentag). Gespeichert in UserDefaults (Schlüssel `HestiaFirstWeekday`).
   - Bei rollierenden Zeiträumen ändert der Wochenbeginn **nur die Anzeige**, nie die Rechnung. Status, Streaks und Quoten bleiben gleich. Ab Phase 15 legt er bei Zeiträumen "Kalender" auch fest, wann eine Woche für die Rechnung beginnt (3.5).
@@ -530,7 +529,7 @@ Speichern nur möglich, wenn Name nicht leer.
 - **Sprache (ab Phase 16):** Zeile "Sprache" im Abschnitt Anzeige, rechts die aktuelle Sprache der App in ihrem eigenen Namen ("Deutsch", "English"), dahinter ein Pfeil nach außen. Tippen öffnet die Seite der App in den iOS Einstellungen (`UIApplication.openSettingsURLString`), dort wählt man die Sprache. Es gibt keinen eigenen Umschalter in der App. iOS zeigt die Sprachwahl erst, wenn die App mehr als eine Sprache mitbringt.
 - **Statusmarke (ab Phase 18.1):** `SegmentedChoice` "Anzeigen" / "Ausblenden" im Abschnitt Anzeige, Voreinstellung "Anzeigen", Schlüssel `HestiaShowStatusMark`. Blendet nur die Marke am Icon aus, nie den Status selbst (Phase 18.1).
 - **Daten (ab Phase 18.6):** Zeilen "Daten exportieren" (alles als JSON Datei über den Dateidialog von iOS) und "Daten importieren" (ersetzt nach Rückfrage den ganzen Bestand). Einzelheiten in Phase 18.6.
-- **Hestia (ab Phase 18.1):** Zeilen "Hestia bewerten" (Bewertungsseite im App Store, erst sichtbar mit App ID) und "Hestia unterstützen" (Sheet mit Trinkgeld Klein, Mittel, Groß per In-App-Kauf). Einzelheiten in Phase 18.1.
+- **Hestia (ab Phase 18.1):** Zeile "Hestia bewerten" (Bewertungsseite im App Store). Ohne App ID gibt es den ganzen Abschnitt nicht. Das Trinkgeld ist seit Phase 18.7 entfernt.
 
 ---
 
@@ -1373,10 +1372,10 @@ Jede Phase baut auf der vorherigen auf und ergibt eine App, die auf dem iPhone l
 
 **Entschieden:**
 - **Kein "Über":** Abschnitt "Über" in den Einstellungen und das Sheet "Über" entfallen. Pflicht ist die Nennung nicht: Die SIL Open Font License verlangt nur, dass der Lizenztext mit der Schrift mitgeliefert wird (die `OFL-*.txt` bleiben deshalb im App Bundle), die Stiche sind CC0. Die Quellen stehen weiter in `Branding/QUELLEN.md` und in der README.
-- **Veröffentlichung** über meinen eigenen Account im Apple Developer Program (Team `68SBFGA64J`, vorher war der Account meines Freundes geplant). Im App Store steht der Name meines Accounts als Anbieter. Die App ist kostenlos, ohne In-App-Käufe und ohne Werbung. *(Ab Phase 18.1 mit freiwilligem Trinkgeld per In-App-Kauf.)*
-- **Händlerstatus (EU):** "kein Händler", weil ich kein Geld mit der App verdiene. Die Angabe gilt für den ganzen Account, ich mache sie in App Store Connect. *(Mit dem Trinkgeld ab Phase 18.1 neu zu entscheiden, Phase 19 Schritt 1.)*
+- **Veröffentlichung** über meinen eigenen Account im Apple Developer Program (Team `68SBFGA64J`, vorher war der Account meines Freundes geplant). Im App Store steht der Name meines Accounts als Anbieter. Die App ist kostenlos, ohne In-App-Käufe und ohne Werbung. *(In Phase 18.1 kam ein Trinkgeld per In-App-Kauf dazu, in Phase 18.7 ist es wieder entfallen.)*
+- **Händlerstatus (EU):** "kein Händler", weil ich kein Geld mit der App verdiene. Die Angabe gilt für den ganzen Account, ich mache sie in App Store Connect. *(Gilt seit dem Ausbau des Trinkgelds in Phase 18.7 wieder.)*
 - **Datenschutz und Support:** ein Abschnitt in der README auf GitHub. Die App erhebt keine Daten, alles bleibt auf dem iPhone.
-- **Buy Me a Coffee** (`https://buymeacoffee.com/leavanh`) nur in der README, nicht in der App: Apple lässt Trinkgeld an Entwickler in der App nur über In-App-Kauf zu (Richtlinie 3.1.1). Ein Link nach außen riskiert die Ablehnung, ein In-App-Kauf bräuchte Bankdaten und Verträge im Account und würde den Händlerstatus berühren. *(Ab Phase 18.1 gibt es ein Trinkgeld per In-App-Kauf, die Klärung mit dem Account steht in Phase 19.)*
+- **Buy Me a Coffee** (`https://buymeacoffee.com/leavanh`) nur in der README, nicht in der App: Apple lässt Trinkgeld an Entwickler in der App nur über In-App-Kauf zu (Richtlinie 3.1.1). Ein Link nach außen riskiert die Ablehnung, ein In-App-Kauf bräuchte Bankdaten und Verträge im Account und würde den Händlerstatus berühren. *(In Phase 18.7 auch aus der README entfernt.)*
 - **Lizenz:** keine Lizenzdatei. Das Repository ist öffentlich zum Lesen, alle Rechte vorbehalten (steht in der README). Schriften und Bilder behalten ihre eigenen Lizenzen.
 - **Copyright** im Store: "2026 Lea Schulz-Vanheyden".
 - **Name im Store:** "Hestia Habits". Auf dem Homescreen bleibt "Hestia".
@@ -1427,6 +1426,8 @@ Jede Phase baut auf der vorherigen auf und ergibt eine App, die auf dem iPhone l
 ---
 
 ### Phase 18.1: Unterstützen, Bewerten und Statusmarke
+
+*Das Trinkgeld aus dieser Phase ist in Phase 18.7 wieder entfernt. Bewerten und Statusmarke gelten weiter.*
 
 **Ziel:** In den Einstellungen kann man Hestia im App Store bewerten und mit einem kleinen, mittleren oder großen Trinkgeld unterstützen. Außerdem lässt sich die gelbe und rote Statusmarke am Icon ausblenden.
 
@@ -1640,18 +1641,41 @@ Jede Phase baut auf der vorherigen auf und ergibt eine App, die auf dem iPhone l
 
 ---
 
+### Phase 18.7: Trinkgeld entfernt
+
+**Ziel:** Die App nimmt kein Geld ein. Damit braucht es für die Veröffentlichung keinen Vertrag für kostenpflichtige Apps und keine In-App-Käufe.
+
+**Entschieden** (überholt das Trinkgeld aus Phase 18.1)
+- Kein Trinkgeld und kein anderer Kauf in der App.
+- Kein Buy-Me-a-Coffee-Link mehr in der README.
+- "Hestia bewerten" bleibt. Ohne App ID entfällt der ganze Abschnitt "Hestia" in den Einstellungen.
+
+**Umfang**
+- Gelöscht: `SupportSheet`, `TipStore`, `TipTier`, `Store.storekit` samt Eintrag im Schema, `TipPurchaseTests`, die Texte im Katalog und `Store/In-App-Kauf/`.
+- `Support.swift` heißt `ReviewLink.swift`, `SupportTests` heißt `ReviewLinkTests`.
+- `Store/Texte.md`: "ohne In-App-Käufe" statt Trinkgeld.
+
+**Pflicht Testfälle**
+- `Phase14UITests` prüft, dass es in den Einstellungen kein "Hestia unterstützen" gibt. Keine neuen Tests.
+
+**Definition of Done**
+- [x] In der App gibt es keinen Kauf und keinen StoreKit Code mehr.
+- [x] README und Store-Texte nennen weder Trinkgeld noch Buy Me a Coffee.
+
+*Stand (Simulator iPhone 18 Pro Max, iOS 27): Unit Tests (319) und alle 15 UI Tests grün, das signierte Release Archiv baut ohne Warnungen im Code. `testPlusAndSortInTheBar` war im ersten Lauf rot, weil der Button direkt nach dem Start einmal "SORTIEREN" statt "Sortieren" meldete, danach dreimal hintereinander grün.*
+
+---
+
 ### Phase 19: Veröffentlichung (mache ich selbst)
 
-**Ziel:** Hestia Habits steht im App Store, auf Deutsch und Englisch, mit Trinkgeld.
+**Ziel:** Hestia Habits steht im App Store, auf Deutsch und Englisch, kostenlos und ohne In-App-Käufe.
 
 Diese Phase mache **ich selbst** über meinen eigenen Account, die KI baut hier nichts. Sie hilft nur, wenn ich frage, und trägt auf Zuruf die App ID im Projekt ein. Die Reihenfolge ist Pflicht.
 
 **Schritt 1: Account vorbereiten**
 - [x] Eigener Account im Apple Developer Program, das Team `68SBFGA64J` steht im Projekt. Die App läuft damit auf meinem iPhone, ein signiertes Archiv baut (29.12.2026).
-- [ ] **Bundle ID registrieren:** developer.apple.com › Account › Identifiers › "+" › App IDs › App, "Explicit" mit `de.vanheyden.Hestia`. Bisher signiert Xcode nur mit dem Sammelprofil `*`, damit gehen weder der App-Eintrag noch In-App-Käufe. Ist die ID vergeben, neue wählen und der KI sagen (Produkt IDs ändern sich mit, Phase 18.1).
-- [ ] **Vertrag für kostenpflichtige Apps** (App Store Connect › Business, "Paid Apps Agreement") annehmen, mit Bankverbindung und Steuerformularen. Ohne ihn lassen sich In-App-Käufe weder testen (außer im Simulator) noch verkaufen. Die Trinkgelder zahlt Apple auf dieses Konto aus.
-- [ ] Antrag auf das **App Store Small Business Program** (15 % statt 30 % Provision).
-- [ ] **Händlerstatus (EU):** entscheiden und in App Store Connect angeben. Mit Einnahmen aus Trinkgeld ist "kein Händler" eine Grauzone (Digital Services Act), Apple berät nicht dazu. Die Angabe gilt für den ganzen Account. Als Händlerin zeigt Apple meine Kontaktdaten (Anschrift, Telefon, E-Mail) in der EU öffentlich im Store.
+- [x] **Bundle ID registriert:** `de.vanheyden.Hestia` als feste App ID "Hestia Habits" (29.12.2026).
+- [ ] **Händlerstatus (EU):** in App Store Connect angeben, geplant ist "kein Händler". Die Einschätzung treffe ich selbst. Ohne Angabe erscheint die App nicht in der EU. Als Nichthändlerin muss ich keine Kontaktdaten für den Store angeben, mein Name steht als Anbieter da.
 
 **Schritt 2: App in App Store Connect anlegen**
 - [ ] Meine Apps › "+" › Neue App: Plattform iOS, Name "Hestia Habits", Hauptsprache Deutsch, Bundle ID aus Schritt 1, SKU `hestia-habits`.
@@ -1667,36 +1691,24 @@ Diese Phase mache **ich selbst** über meinen eigenen Account, die KI baut hier 
 - [ ] Schema auf "Any iOS Device", Product › Archive. Das Archiv baut ohne Fehler.
 - [ ] Im Organizer "Validate App": ohne Fehler (braucht den App-Eintrag aus Schritt 2).
 
-**Schritt 4: In-App-Käufe anlegen** (Monetarisierung › In-App-Käufe › "+")
-- [ ] Drei Käufe vom Typ **Verbrauchsartikel**, genau mit diesen Produkt IDs:
-
-  | Referenzname | Produkt ID | Preis |
-  |---|---|---|
-  | Trinkgeld klein | `de.vanheyden.Hestia.tip.small` | 2,99 € |
-  | Trinkgeld mittel | `de.vanheyden.Hestia.tip.medium` | 5,99 € |
-  | Trinkgeld groß | `de.vanheyden.Hestia.tip.large` | 9,99 € |
-- [ ] Für jeden: Anzeigename und Beschreibung auf Deutsch und Englisch (z.B. "Kleines Trinkgeld" / "Small tip", "Unterstützt die Entwicklung von Hestia." / "Supports the development of Hestia."), Verfügbarkeit alle Länder.
-- [ ] Für jeden unter "Prüfungsinformationen" einen Screenshot des Sheets "Unterstützen" hochladen (liegt in `Store/In-App-Kauf/`) und eine Notiz: "Trinkgeld, schaltet nichts frei."
-- [ ] Status aller drei: "Bereit zur Einreichung".
-
-**Schritt 5: Store-Eintrag ausfüllen** (Version 1.0, Deutsch und Englisch)
+**Schritt 4: Store-Eintrag ausfüllen** (Version 1.0, Deutsch und Englisch)
 - [ ] Untertitel, Werbetext, Beschreibung, Keywords aus `Store/Texte.md`.
 - [ ] Screenshots 6,9 Zoll aus `Store/Screenshots/` (Apple verkleinert sie für andere Größen selbst).
 - [ ] Angaben für die Prüfung: Kontakt (Name, E-Mail, Telefon), "Anmeldung erforderlich" aus.
 
-**Schritt 6: TestFlight**
+**Schritt 5: TestFlight**
 - [ ] Archiv aus Schritt 3 im Organizer mit "Distribute App" › App Store Connect hochladen. Exportkonformität fragt nicht (steht in der Info.plist).
 - [ ] In TestFlight mich als interne Testerin eintragen, Build auf meinem iPhone installieren.
-- [ ] Einige Tage benutzen. Einmal ein Trinkgeld kaufen: In TestFlight ist das kostenlos (Sandbox), der Kauf muss mit "Danke!" durchgehen.
+- [ ] Einige Tage benutzen.
 - [ ] "Hestia bewerten" öffnet die Seite im App Store (vor der Freigabe zeigt sie evtl. noch "nicht verfügbar", das ist normal).
 
-**Schritt 7: Einreichen und veröffentlichen**
-- [ ] Unter Version 1.0 den Build auswählen und im Bereich "In-App-Käufe und Abonnements" **alle drei Trinkgelder hinzufügen**. Der erste In-App-Kauf muss zusammen mit einer App-Version eingereicht werden.
+**Schritt 6: Einreichen und veröffentlichen**
+- [ ] Unter Version 1.0 den Build auswählen.
 - [ ] Veröffentlichung: "Diese Version manuell freigeben".
 - [ ] Zur Prüfung einreichen. Bei Rückfragen von Apple antworte ich im Resolution Center (die KI hilft beim Formulieren).
 - [ ] Nach der Freigabe auf "Diese Version veröffentlichen" tippen.
 
 **Definition of Done**
 - [ ] Ein Archiv mit meinem Team baut und lässt sich in Xcode ohne Fehler prüfen ("Validate App").
-- [ ] Die TestFlight Version lief einige Tage auf meinem iPhone ohne Probleme, ein Trinkgeld ließ sich kaufen.
-- [ ] Die App ist von Apple freigegeben und im App Store zu finden, die drei Trinkgelder sind verfügbar.
+- [ ] Die TestFlight Version lief einige Tage auf meinem iPhone ohne Probleme.
+- [ ] Die App ist von Apple freigegeben und im App Store zu finden.

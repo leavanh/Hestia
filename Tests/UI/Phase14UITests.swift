@@ -1,7 +1,7 @@
 import XCTest
 
 /// Prüft die Definition of Done von Phase 14 direkt in der Oberfläche: Wochenbeginn. Ab Phase 15 die Zeiträume und ab Phase 18.1
-/// auch Statusmarke ausblenden und das Sheet "Unterstützen". Die Einstellungen haben keinen Abschnitt "Über" mehr (Phase 17).
+/// auch Statusmarke ausblenden. Die Einstellungen haben keinen Abschnitt "Über" mehr (Phase 17).
 /// Alles in einem Test, weil jeder Start der App Zeit kostet. Er startet mit Testdaten und zurückgesetzten Einstellungen
 /// (`-HestiaResetData`, `-HestiaSampleData`).
 final class Phase14UITests: XCTestCase {
@@ -57,19 +57,12 @@ final class Phase14UITests: XCTestCase {
         XCTAssertEqual(status.value as? String, "Rot")
         XCTAssertFalse(app.control("status-badge-Meditieren").exists, "Keine Marke mehr")
 
-        // Sheet "Unterstützen".
         app.openTab(.settings)
-        reveal(app.control("settings-support"), in: app).tap()
-        for tier in ["small", "medium", "large"] {
-            XCTAssertTrue(app.control("support-tip-\(tier)").waitForExistence(timeout: 5), tier)
-        }
-        app.control("support-close").tap()
-        XCTAssertTrue(app.control("settings-support").waitForExistence(timeout: 5))
-
         // Kein Abschnitt "Über".
         for _ in 0..<6 { app.swipeUp() }
         XCTAssertFalse(app.control("settings-about").exists, "Kein Abschnitt Über")
         XCTAssertFalse(app.staticTexts["Über Hestia"].exists)
+        XCTAssertFalse(app.control("settings-support").exists, "Kein Trinkgeld")
     }
 
     @MainActor

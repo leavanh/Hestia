@@ -41,7 +41,7 @@ PRIVAT
 Kein Konto, keine Werbung, kein Tracking, keine Erinnerungen. Alle Daten bleiben auf dem iPhone und sind Teil des normalen iPhone-Backups. Zusätzlich lassen sie sich als Datei exportieren und wieder importieren.
 
 KOSTENLOS
-Hestia Habits ist vollständig kostenlos. Ein freiwilliges Trinkgeld per In-App-Kauf unterstützt die Entwicklung und schaltet nichts frei.
+Hestia Habits ist vollständig kostenlos, ohne In-App-Käufe.
 
 Hell und Dunkel, Deutsch und Englisch.
 
@@ -90,7 +90,7 @@ PRIVATE
 No account, no ads, no tracking, no reminders. All data stays on the iPhone and is part of the regular iPhone backup. It can also be exported to a file and imported again.
 
 FREE
-Hestia Habits is completely free. An optional tip as an in-app purchase supports the development and unlocks nothing.
+Hestia Habits is completely free, with no in-app purchases.
 
 Light and dark, English and German.
 

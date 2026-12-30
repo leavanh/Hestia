@@ -132,24 +132,17 @@ private struct DisplaySection: View {
     }
 }
 
-/// Einstellungen > Hestia (Phase 18.1): Hestia bewerten (erst mit App ID) und Hestia unterstützen (Sheet mit Trinkgeld).
+/// Einstellungen > Hestia (Phase 18.1): Hestia bewerten. Ohne App ID gibt es den ganzen Abschnitt nicht.
 private struct HestiaSection: View {
     @Environment(\.openURL) private var openURL
-    @State private var isSupporting = false
 
     var body: some View {
-        PaperSection(title: "Hestia") {
-            if let reviewURL = ReviewLink.url() {
+        if let reviewURL = ReviewLink.url() {
+            PaperSection(title: "Hestia") {
                 SettingsRow("Hestia bewerten", symbol: "arrow.up.right", identifier: "settings-rate") {
                     openURL(reviewURL)
                 }
             }
-            SettingsRow("Hestia unterstützen", symbol: "chevron.right", identifier: "settings-support") {
-                isSupporting = true
-            }
-        }
-        .sheet(isPresented: $isSupporting) {
-            SupportSheet()
         }
     }
 }

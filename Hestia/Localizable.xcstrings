@@ -767,23 +767,6 @@
         }
       }
     },
-    "Danke!" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Danke!"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Thank you!"
-          }
-        }
-      }
-    },
     "Darstellung" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -950,23 +933,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "The import did not work. The existing data is unchanged."
-          }
-        }
-      }
-    },
-    "Der Kauf hat nicht geklappt." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Der Kauf hat nicht geklappt."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The purchase did not go through."
           }
         }
       }
@@ -1374,23 +1340,6 @@
         }
       }
     },
-    "Gerade nicht verfügbar" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Gerade nicht verfügbar"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Currently unavailable"
-          }
-        }
-      }
-    },
     "Gesicht" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1421,23 +1370,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Yesterday"
-          }
-        }
-      }
-    },
-    "Groß" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Groß"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Large"
           }
         }
       }
@@ -1748,40 +1680,6 @@
         }
       }
     },
-    "Hestia ist kostenlos, ohne Werbung und ohne Konto. Wer die Entwicklung unterstützen möchte, kann ein Trinkgeld geben. Es schaltet nichts frei." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hestia ist kostenlos, ohne Werbung und ohne Konto. Wer die Entwicklung unterstützen möchte, kann ein Trinkgeld geben. Es schaltet nichts frei."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hestia is free, without ads and without an account. Anyone who wants to support development can leave a tip. It does not unlock anything."
-          }
-        }
-      }
-    },
-    "Hestia unterstützen" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hestia unterstützen"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Support Hestia"
-          }
-        }
-      }
-    },
     "Heute" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2037,23 +1935,6 @@
         }
       }
     },
-    "Klein" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Klein"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Small"
-          }
-        }
-      }
-    },
     "Kopf" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2220,23 +2101,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Select at least one weekday."
-          }
-        }
-      }
-    },
-    "Mittel" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mittel"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Medium"
           }
         }
       }
@@ -2700,23 +2564,6 @@
         }
       }
     },
-    "Schließen" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Schließen"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Close"
-          }
-        }
-      }
-    },
     "Schreiben" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3018,40 +2865,6 @@
       },
       "shouldTranslate" : false
     },
-    "Trinkgeld" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Trinkgeld"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tip"
-          }
-        }
-      }
-    },
-    "Unterstützen" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Unterstützen"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Support"
-          }
-        }
-      }
-    },
     "Version %@ (%@)" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3065,23 +2878,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Version %@ (%@)"
-          }
-        }
-      }
-    },
-    "Vielen Dank für die Unterstützung von Hestia." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vielen Dank für die Unterstützung von Hestia."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Thank you for supporting Hestia."
           }
         }
       }
